@@ -47,8 +47,20 @@ public partial class MainWindow : Window
         _notes.Insert(0, note);
 
         string fileContent = BuildFileContent(_notes);
-        File.WriteAllText(_notesFilePath, fileContent, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
-        StatusText.Text = "Zapisano";
+
+        try
+        {
+            File.WriteAllText(_notesFilePath, fileContent, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+            StatusText.Text = "Zapisano";
+        }
+        catch (Exception ex)
+        {
+            // Cofamy zmianę w pamięci, żeby lista nie kłamała względem pliku.
+            _notes.RemoveAt(0);
+            StatusText.Text = $"Nie udało się zapisać: {ex.Message}";
+            RefreshNotesList();
+            return;
+        }
 
         TitleBox.Text = string.Empty;
         ContentBox.Text = string.Empty;
