@@ -2,8 +2,38 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="550"
         x:Class="Notatnik.MainWindow"
-        Title="Notatnik">
-    Welcome to Avalonia!
+        Title="Notatnik"
+        Width="800" Height="550">
+    <Grid Margin="16" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" ColumnDefinitions="*">
+        <TextBlock Grid.Row="0" FontSize="22" FontWeight="Bold" Margin="0,0,0,12"
+                   Text="Notatnik" />
+
+        <StackPanel Grid.Row="1" Spacing="4" Margin="0,0,0,8">
+            <TextBlock Text="Tytuł" />
+            <TextBox Name="TitleBox" PlaceholderText="Wpisz tytuł notatki" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Spacing="4" Margin="0,0,0,8">
+            <TextBlock Text="Treść" />
+            <TextBox Name="ContentBox"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     Height="140"
+                     PlaceholderText="Wpisz treść notatki" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+            <Button Name="SaveButton" Content="Zapisz notatkę" Click="OnSaveClick" />
+            <TextBlock Name="StatusText" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="4" Text="Zapisane notatki" FontWeight="SemiBold" Margin="0,8,0,4" />
+
+        <ListBox Grid.Row="5" Name="NotesList" />
+
+        <TextBlock Grid.Row="6" Margin="0,8,0,0" Foreground="Gray" FontSize="12"
+                   Text="Notatki są zapisywane do pliku notatki.md w folderze projektu." />
+    </Grid>
 </Window>
